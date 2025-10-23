@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Chart" load_steps=3 format=3 uid="uid://b2t611tlrie58"]
+
+[ext_resource type="Resource" uid="uid://dw6tu16s68rde" path="res://tracks/tracks/misc/1 recursive metronome.tres" id="2_h3mwj"]
+[ext_resource type="Script" uid="uid://3mhqdskcmgoe" path="res://charts/chart_resource.gd" id="2_iypkk"]
+
+[resource]
+script = ExtResource("2_iypkk")
+track = ExtResource("2_h3mwj")
+note_timings = PackedFloat64Array(2.665820598602295, 3.3362526893615723, 3.9985532760620117, 4.66666316986084, 5.333215713500977, 6.003647804260254, 6.665948390960693, 7.33405876159668, 8.002610206604004, 8.673041343688965, 9.335342407226563, 10.00345230102539, 10.670004844665527, 11.340436935424805, 12.002737998962402, 12.67084789276123)
+note_angles = PackedFloat32Array(2.3561945, -3.1415925, 0, -3.1415925, 1.5707964, -1.5707964, 1.5707964, -1.5707964, 0, -3.1415925, 0, -3.1415925, 1.5707964, -1.5707964, 1.5707964, -1.5707964)
+note_color_ids = PackedInt32Array(0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+colors = PackedColorArray(0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0.56078434, 0.5529412, 0, 1, 0, 0.54901963, 0.5411765, 1, 0.54901963, 0, 0.5529412, 1)
+metadata/_custom_type_script = "uid://3mhqdskcmgoe"

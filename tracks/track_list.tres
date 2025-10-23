@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TrackList" load_steps=14 format=3 uid="uid://bqk1agjiiifar"]
+
+[ext_resource type="Script" uid="uid://de5w4htkd6cra" path="res://tracks/track_list_resource.gd" id="1_70uw1"]
+[ext_resource type="Script" uid="uid://bjy5akni4brtc" path="res://tracks/track_resource.gd" id="2_3yusx"]
+[ext_resource type="Resource" uid="uid://3ecffl86yx35" path="res://tracks/tracks/prefer not to say/1 wise mysical magical wizard fish.tres" id="3_3gywy"]
+[ext_resource type="Resource" uid="uid://bg7d816qewhls" path="res://tracks/tracks/prefer not to say/2 womp womp.tres" id="4_ea45e"]
+[ext_resource type="Resource" uid="uid://8t8a8fd6nthh" path="res://tracks/tracks/prefer not to say/3 IMPLUSE.tres" id="5_v45pf"]
+[ext_resource type="Resource" uid="uid://ddi275ibnab2x" path="res://tracks/tracks/prefer not to say/4 this catnip aint shi-.tres" id="6_85fxj"]
+[ext_resource type="Resource" uid="uid://3qij2vk3ejqh" path="res://tracks/tracks/prefer not to say/5 I LIKE LOUD THINGS.tres" id="7_l14gl"]
+[ext_resource type="Resource" uid="uid://dx255e4n7wl5" path="res://tracks/tracks/prefer not to say/6 wan.tres" id="8_osb4y"]
+[ext_resource type="Resource" uid="uid://ct7mjphvdyw2l" path="res://tracks/tracks/prefer not to say/7 sludgecrank.tres" id="9_c7e07"]
+[ext_resource type="Resource" uid="uid://sl2li0fp7yac" path="res://tracks/tracks/prefer not to say/8 cloud city.tres" id="10_kmthr"]
+[ext_resource type="Resource" uid="uid://cbjgkeheldcjx" path="res://tracks/tracks/prefer not to say/9 head empty.tres" id="11_1lmpn"]
+[ext_resource type="Resource" uid="uid://c5lcvppu64mj1" path="res://tracks/tracks/prefer not to say/10 tiny windows.tres" id="12_driki"]
+[ext_resource type="Resource" uid="uid://dw6tu16s68rde" path="res://tracks/tracks/misc/1 recursive metronome.tres" id="13_bgmf7"]
+
+[resource]
+script = ExtResource("1_70uw1")
+tracks = Array[ExtResource("2_3yusx")]([ExtResource("3_3gywy"), ExtResource("4_ea45e"), ExtResource("5_v45pf"), ExtResource("6_85fxj"), ExtResource("7_l14gl"), ExtResource("8_osb4y"), ExtResource("9_c7e07"), ExtResource("10_kmthr"), ExtResource("11_1lmpn"), ExtResource("12_driki"), ExtResource("13_bgmf7")])

@@ -1,0 +1,428 @@
+[gd_scene load_steps=47 format=3 uid="uid://sd3nlj0iuy08"]
+
+[ext_resource type="Script" uid="uid://bf0rer1or8bn7" path="res://rhythm/ui/button.gd" id="1_r8oyb"]
+[ext_resource type="Script" uid="uid://da5f1l23426vy" path="res://music_player.gd" id="1_xlw0g"]
+[ext_resource type="Shader" uid="uid://wi2be7ankn2m" path="res://rhythm/visual/fres.gdshader" id="2_ep8oy"]
+[ext_resource type="Resource" uid="uid://bqk1agjiiifar" path="res://tracks/track_list.tres" id="2_v47c0"]
+[ext_resource type="Script" uid="uid://qn88rhtuv1py" path="res://rhythm/visual/bmp_visualizer.gd" id="3_v47c0"]
+[ext_resource type="Resource" uid="uid://b2t611tlrie58" path="res://charts/chart.tres" id="5_j0ico"]
+[ext_resource type="Script" uid="uid://bfd1rvfqdkiek" path="res://rhythm/input.gd" id="6_p18v6"]
+[ext_resource type="Shader" uid="uid://c6wopih7m8w1j" path="res://rhythm/visual/goal.gdshader" id="6_rcy7u"]
+[ext_resource type="Script" uid="uid://dxi04b17fcmdx" path="res://rhythm/referee.gd" id="7_hxtvm"]
+[ext_resource type="Script" uid="uid://dxbtr53n23f7o" path="res://rhythm/visual/goal.gd" id="8_vr6y7"]
+[ext_resource type="Script" uid="uid://8658qld0v5s7" path="res://rhythm/ui/audio_offset_slider.gd" id="9_r6vi8"]
+[ext_resource type="Script" uid="uid://c1bspwvogudjf" path="res://rhythm/note/note_spawner.gd" id="10_dbqar"]
+[ext_resource type="ArrayMesh" uid="uid://dbthrecsgsj7u" path="res://rhythm/visual/goal.obj" id="10_vr6y7"]
+[ext_resource type="Script" uid="uid://d1f3i5fk80cyx" path="res://rhythm/ui/input_offset_slider.gd" id="11_qyo6o"]
+[ext_resource type="Script" uid="uid://dft57vyki0nh8" path="res://rhythm/visual/statistics_label.gd" id="11_rcy7u"]
+[ext_resource type="Resource" uid="uid://dw6tu16s68rde" path="res://tracks/tracks/misc/1 recursive metronome.tres" id="12_r6vi8"]
+[ext_resource type="Script" uid="uid://c01x5w5g7ye2v" path="res://rhythm/visual/status_label.gd" id="13_j0ico"]
+[ext_resource type="Script" uid="uid://biwapu7vys4wf" path="res://rhythm/note/notes_scanner.gd" id="13_lojox"]
+[ext_resource type="PackedScene" uid="uid://cmm2lcl5kjepp" path="res://rhythm/note/note_scene.tscn" id="14_lojox"]
+[ext_resource type="Script" uid="uid://po2ppawuxfv5" path="res://rhythm/judge.gd" id="17_vscta"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xwu6x"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+energy_multiplier = 0.0
+
+[sub_resource type="Sky" id="Sky_1ugh6"]
+sky_material = SubResource("ProceduralSkyMaterial_xwu6x")
+
+[sub_resource type="Environment" id="Environment_dbqar"]
+sky = SubResource("Sky_1ugh6")
+ambient_light_source = 1
+tonemap_mode = 2
+glow_enabled = true
+glow_bloom = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r6vi8"]
+render_priority = 0
+shader = ExtResource("6_rcy7u")
+shader_parameter/angle = -0.11499998171249998
+shader_parameter/showed = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_rcy7u"]
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r8oyb"]
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1ugh6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dbqar"]
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0.13531289, 0, 0.015582824, 1)
+shader_parameter/color2 = Color(0.064770006, 0.06390001, 0.09, 1)
+shader_parameter/color3 = Color(0.063999996, 0.12, 0, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_f785g"]
+inner_radius = 3.502
+outer_radius = 4.156
+rings = 48
+ring_segments = 24
+
+[sub_resource type="MultiMesh" id="MultiMesh_r6vi8"]
+transform_format = 1
+instance_count = 65
+mesh = SubResource("TorusMesh_f785g")
+buffer = PackedFloat32Array(-6.119594e-08, -1.4, 0, 0, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 1.3333334, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 2.6666667, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 4, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 5.3333335, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 6.6666665, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 8, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 9.333333, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 10.666667, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 12, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 13.333333, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 14.666667, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 16, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 17.333334, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 18.666666, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 20, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 21.333334, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 22.666666, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 24, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 25.333334, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 26.666666, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 28, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 29.333334, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 30.666666, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 32, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 33.333332, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 34.666668, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 36, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 37.333332, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 38.666668, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 40, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 41.333332, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 42.666668, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 44, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 45.333332, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 46.666668, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 48, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 49.333332, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 50.666668, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 52, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 53.333332, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 54.666668, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 56, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 57.333332, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 58.666668, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 60, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 61.333332, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 62.666668, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 64, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 65.333336, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 66.666664, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 68, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 69.333336, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 70.666664, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 72, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 73.333336, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 74.666664, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 76, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 77.333336, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 78.666664, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 80, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0, -4.371139e-08, -1, 0, 81.333336, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -5.2453668e-08, -1.2, 0, 82.666664, 1.2, -5.2453668e-08, 0, 0, 0, 0, 1.2, 0, -4.371139e-08, -1, 0, 84, 1, -4.371139e-08, 0, 0, 0, 0, 1, 0, -6.119594e-08, -1.4, 0, 85.333336, 1.4, -6.119594e-08, 0, 0, 0, 0, 1.4, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rcy7u"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qyo6o"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4taed"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_togta"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0.56078434, 0.5529412, 0, 1)
+shader_parameter/color2 = Color(0, 0.54901963, 0.5411765, 1)
+shader_parameter/color3 = Color(0.54901963, 0, 0.5529412, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p2sey"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_te6tj"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rpsum"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6wu7s"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s4n7h"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lc5l0"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jhilh"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_liydj"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nrjq5"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0uoxx"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xaf6h"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b2lgc"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ep8oy")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[node name="rhythm" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_dbqar")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+script = ExtResource("1_xlw0g")
+tracks = ExtResource("2_v47c0")
+
+[node name="MouseInput" type="Node" parent="."]
+script = ExtResource("6_p18v6")
+
+[node name="Referee" type="Node" parent="." node_paths=PackedStringArray("music_player", "mouse_input", "judge")]
+script = ExtResource("7_hxtvm")
+chart = ExtResource("5_j0ico")
+music_player = NodePath("../MusicPlayer")
+mouse_input = NodePath("../MouseInput")
+judge = NodePath("../Judge")
+
+[node name="Goal" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_r6vi8")
+mesh = ExtResource("10_vr6y7")
+script = ExtResource("8_vr6y7")
+
+[node name="Camera3D" type="Camera3D" parent="Goal"]
+transform = Transform3D(-0.7337299, 0.15861243, -0.66066825, 0, 0.9723699, 0.23344539, 0.6794413, 0.17128585, -0.71345687, -1.4573847, 0.6460869, -2.2227235)
+projection = 2
+fov = 53.043926
+size = 0.04
+frustum_offset = Vector2(-0.009, 0)
+
+[node name="Button" type="Button" parent="Goal/Camera3D"]
+offset_right = 44.0
+offset_bottom = 60.0
+text = "Play"
+script = ExtResource("1_r8oyb")
+
+[node name="Audio Offset Slider" type="HSlider" parent="Goal/Camera3D" node_paths=PackedStringArray("label")]
+offset_left = 56.0
+offset_top = -6.0
+offset_right = 740.0
+offset_bottom = 41.0
+min_value = -150.0
+step = 0.5
+value = -72.0
+script = ExtResource("9_r6vi8")
+label = NodePath("../Audio Offset Label")
+
+[node name="Input Offset Slider" type="HSlider" parent="Goal/Camera3D" node_paths=PackedStringArray("label")]
+offset_left = 53.0
+offset_top = 39.0
+offset_right = 737.0
+offset_bottom = 86.0
+min_value = -150.0
+step = 0.5
+value = -20.0
+script = ExtResource("11_qyo6o")
+label = NodePath("../Input Offset Label")
+
+[node name="Audio Offset Label" type="Label" parent="Goal/Camera3D"]
+offset_left = 310.0
+offset_top = 24.0
+offset_right = 522.0
+offset_bottom = 47.0
+text = "Video-Audio offset: -72.0ms"
+
+[node name="Input Offset Label" type="Label" parent="Goal/Camera3D"]
+offset_left = 311.0
+offset_top = 72.0
+offset_right = 523.0
+offset_bottom = 95.0
+text = "Video-Input offset: -20.0ms"
+
+[node name="Statistics Label" type="Label" parent="Goal/Camera3D"]
+offset_left = 4.0
+offset_top = 122.0
+offset_right = 512.0
+offset_bottom = 573.0
+label_settings = SubResource("LabelSettings_rcy7u")
+script = ExtResource("11_rcy7u")
+
+[node name="Camera3D2" type="Camera3D" parent="Goal"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.9381311, 0, 0)
+projection = 2
+current = true
+fov = 53.043926
+size = 0.04
+
+[node name="Camera3D3" type="Camera3D" parent="Goal"]
+transform = Transform3D(-0.40034902, 0.10691271, -0.9101046, 0, 0.9931707, 0.116670735, 0.9163627, 0.046709016, -0.3976149, -1.697, 0.323, -1.111)
+projection = 2
+fov = 53.043926
+size = 0.04
+frustum_offset = Vector2(-0.004, 0)
+
+[node name="beat" type="MeshInstance3D" parent="Goal" node_paths=PackedStringArray("label_s", "label_m")]
+transform = Transform3D(0.94763917, 0.10414661, -0.30188355, -0.09923301, 0.994562, 0.031612046, 0.30353418, 0, 0.95282066, 4.0935826, -1.2530981, -0.16217971)
+material_override = SubResource("ShaderMaterial_r8oyb")
+mesh = SubResource("SphereMesh_1ugh6")
+skeleton = NodePath("../..")
+script = ExtResource("3_v47c0")
+label_s = NodePath("Label3D")
+label_m = NodePath("Label3D2")
+
+[node name="Label3D" type="Label3D" parent="Goal/beat"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.53627974, 0, 0)
+pixel_size = 0.002
+text = "s__"
+font_size = 64
+
+[node name="Label3D2" type="Label3D" parent="Goal/beat"]
+transform = Transform3D(-4.371139e-08, 0, -1.0000001, 0, 1.0000001, 0, 1, 0, -4.3711392e-08, -0.536, 0, 0)
+pixel_size = 0.002
+text = "__m"
+font_size = 64
+
+[node name="Status Label" type="Label3D" parent="Goal"]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+billboard = 2
+render_priority = 1
+outline_render_priority = 1
+modulate = Color(0.27106178, 0.5059442, 0.4404498, 1)
+text = "Hit"
+font_size = 72
+outline_size = 6
+script = ExtResource("13_j0ico")
+
+[node name="BeatIndicator" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_dbqar")
+multimesh = SubResource("MultiMesh_r6vi8")
+script = ExtResource("10_dbqar")
+track = ExtResource("12_r6vi8")
+speed = 2.0
+
+[node name="Notes" type="Node3D" parent="."]
+script = ExtResource("13_lojox")
+chart_location = "uid://b2t611tlrie58"
+speed = 2.0
+note_entity_scene = ExtResource("14_lojox")
+
+[node name="Note" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, -0.70710677, -0.70710677, 0, 0.70710677, -0.70710677, 5.331641, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_rcy7u")
+
+[node name="@MeshInstance3D@73017" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, -1, 1.509958e-07, 0, -1.509958e-07, -1, 6.6725054, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_qyo6o")
+
+[node name="@MeshInstance3D@73018" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9971066, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_4taed")
+
+[node name="@MeshInstance3D@73019" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, -1, 1.509958e-07, 0, -1.509958e-07, -1, 9.333326, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_togta")
+color_id = 1
+
+[node name="@MeshInstance3D@73020" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 10.666431, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_p2sey")
+
+[node name="@MeshInstance3D@73021" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 12.007296, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_te6tj")
+
+[node name="@MeshInstance3D@73022" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 13.331897, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_rpsum")
+
+[node name="@MeshInstance3D@73023" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 14.668118, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_6wu7s")
+
+[node name="@MeshInstance3D@73024" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.00522, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_s4n7h")
+
+[node name="@MeshInstance3D@73025" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, -1, 1.509958e-07, 0, -1.509958e-07, -1, 17.346083, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_lc5l0")
+
+[node name="@MeshInstance3D@73026" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.670685, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_jhilh")
+
+[node name="@MeshInstance3D@73027" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, -1, 1.509958e-07, 0, -1.509958e-07, -1, 20.006905, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_liydj")
+
+[node name="@MeshInstance3D@73028" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 21.34001, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_nrjq5")
+
+[node name="@MeshInstance3D@73029" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 22.680874, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_0uoxx")
+
+[node name="@MeshInstance3D@73030" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 24.005476, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_xaf6h")
+
+[node name="@MeshInstance3D@73031" parent="Notes" instance=ExtResource("14_lojox")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 25.341696, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_b2lgc")
+
+[node name="Judge" type="Node" parent="."]
+script = ExtResource("17_vscta")
+
+[connection signal="finished" from="MusicPlayer" to="MusicPlayer" method="_on_finished"]
+[connection signal="play_chart_now" from="Referee" to="MusicPlayer" method="_on_referee_play_chart_now"]
+[connection signal="play_chart_now" from="Referee" to="Goal/Status Label" method="_on_referee_play_chart_now"]
+[connection signal="play_chart_now" from="Referee" to="Judge" method="_on_referee_play_chart_now"]
+[connection signal="process" from="Referee" to="Goal" method="_on_referee_process"]
+[connection signal="process" from="Referee" to="Goal/Camera3D/Statistics Label" method="_on_referee_process"]
+[connection signal="process" from="Referee" to="Goal/beat" method="_on_referee_process"]
+[connection signal="process" from="Referee" to="Goal/Status Label" method="_on_referee_process"]
+[connection signal="pressed" from="Goal/Camera3D/Button" to="Referee" method="_on_button_pressed"]
+[connection signal="change_audio_offset" from="Goal/Camera3D/Audio Offset Slider" to="MusicPlayer" method="_on_offset_slider_change_audio_offset"]
+[connection signal="value_changed" from="Goal/Camera3D/Audio Offset Slider" to="Goal/Camera3D/Audio Offset Slider" method="_on_value_changed"]
+[connection signal="change_input_offset" from="Goal/Camera3D/Input Offset Slider" to="Judge" method="_on_input_offset_slider_change_input_offset"]
+[connection signal="value_changed" from="Goal/Camera3D/Input Offset Slider" to="Goal/Camera3D/Input Offset Slider" method="_on_value_changed"]
+[connection signal="note_judged" from="Judge" to="Goal/Status Label" method="_on_judge_note_judged"]

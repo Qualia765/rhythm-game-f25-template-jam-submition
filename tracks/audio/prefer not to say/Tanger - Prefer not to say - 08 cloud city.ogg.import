@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dayi22ah223gj"
+path="res://.godot/imported/Tanger - Prefer not to say - 08 cloud city.ogg-c7d66582015a3a217a8f9ecfafa4f0c8.oggvorbisstr"
+
+[deps]
+
+source_file="res://tracks/audio/prefer not to say/Tanger - Prefer not to say - 08 cloud city.ogg"
+dest_files=["res://.godot/imported/Tanger - Prefer not to say - 08 cloud city.ogg-c7d66582015a3a217a8f9ecfafa4f0c8.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

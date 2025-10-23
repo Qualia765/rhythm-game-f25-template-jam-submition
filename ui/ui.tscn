@@ -42,6 +42,7 @@ script = ExtResource("1_nb4k0")
 metadata/_edit_use_anchors_ = true
 
 [node name="MobileControls" type="Control" parent="." node_paths=PackedStringArray("joystick", "outer_circle")]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

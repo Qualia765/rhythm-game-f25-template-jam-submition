@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Track" load_steps=2 format=3 uid="uid://8t8a8fd6nthh"]
+
+[ext_resource type="Script" uid="uid://bjy5akni4brtc" path="res://tracks/track_resource.gd" id="1_bpgqf"]
+
+[resource]
+script = ExtResource("1_bpgqf")
+audio_location = &"uid://dun60ou5ec743"
+cover_location = &"uid://bm4folfuiyp64"
+artists = "Tanger & Inferno"
+title = "IMPULSE!"
+bpm = Dictionary[float, float]({
+0.0: 90.0
+})

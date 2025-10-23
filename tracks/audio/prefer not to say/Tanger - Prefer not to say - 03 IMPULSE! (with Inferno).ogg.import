@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dun60ou5ec743"
+path="res://.godot/imported/Tanger - Prefer not to say - 03 IMPULSE! (with Inferno).ogg-e84274a1b0c8e4a55e47e9e14eaee6b8.oggvorbisstr"
+
+[deps]
+
+source_file="res://tracks/audio/prefer not to say/Tanger - Prefer not to say - 03 IMPULSE! (with Inferno).ogg"
+dest_files=["res://.godot/imported/Tanger - Prefer not to say - 03 IMPULSE! (with Inferno).ogg-e84274a1b0c8e4a55e47e9e14eaee6b8.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

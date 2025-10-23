@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Track" load_steps=2 format=3 uid="uid://cbjgkeheldcjx"]
+
+[ext_resource type="Script" uid="uid://bjy5akni4brtc" path="res://tracks/track_resource.gd" id="1_iyskt"]
+
+[resource]
+script = ExtResource("1_iyskt")
+audio_location = &"uid://dmbtlg135h0ix"
+cover_location = &"uid://bm4folfuiyp64"
+artists = "Tanger"
+title = "head empty (interlude)"
+bpm = Dictionary[float, float]({
+0.0: 145.0
+})

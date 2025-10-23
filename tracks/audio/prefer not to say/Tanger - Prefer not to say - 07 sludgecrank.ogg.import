@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c10jqb3dcg2uq"
+path="res://.godot/imported/Tanger - Prefer not to say - 07 sludgecrank.ogg-43db5c4bf188c9c41e737554cbab0b7b.oggvorbisstr"
+
+[deps]
+
+source_file="res://tracks/audio/prefer not to say/Tanger - Prefer not to say - 07 sludgecrank.ogg"
+dest_files=["res://.godot/imported/Tanger - Prefer not to say - 07 sludgecrank.ogg-43db5c4bf188c9c41e737554cbab0b7b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

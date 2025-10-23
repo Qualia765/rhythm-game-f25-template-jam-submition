@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Track" load_steps=2 format=3 uid="uid://ddi275ibnab2x"]
+
+[ext_resource type="Script" uid="uid://bjy5akni4brtc" path="res://tracks/track_resource.gd" id="1_t8a2y"]
+
+[resource]
+script = ExtResource("1_t8a2y")
+audio_location = &"uid://dan5pin878rsp"
+cover_location = &"uid://bm4folfuiyp64"
+artists = "Tanger & availax"
+title = "this catnip aint shi-"
+bpm = Dictionary[float, float]({
+0.0: 80.0,
+0.379: 80.0,
+165.035: 85.0,
+210.275: 87.0
+})

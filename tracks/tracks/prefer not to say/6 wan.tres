@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Track" load_steps=2 format=3 uid="uid://dx255e4n7wl5"]
+
+[ext_resource type="Script" uid="uid://bjy5akni4brtc" path="res://tracks/track_resource.gd" id="1_7y0ru"]
+
+[resource]
+script = ExtResource("1_7y0ru")
+audio_location = &"uid://bsvenxdjexdpy"
+cover_location = &"uid://bm4folfuiyp64"
+artists = "Tanger & Glitch Cat"
+title = "wan!"
+bpm = Dictionary[float, float]({
+0.0: 82.0,
+11.236: 82.3
+})

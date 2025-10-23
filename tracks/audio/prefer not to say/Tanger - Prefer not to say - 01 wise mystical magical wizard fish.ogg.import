@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://biw7pm6wqy0b3"
+path="res://.godot/imported/Tanger - Prefer not to say - 01 wise mystical magical wizard fish.ogg-be25a3b4c9f15eb9a79ec4f7088bb7a8.oggvorbisstr"
+
+[deps]
+
+source_file="res://tracks/audio/prefer not to say/Tanger - Prefer not to say - 01 wise mystical magical wizard fish.ogg"
+dest_files=["res://.godot/imported/Tanger - Prefer not to say - 01 wise mystical magical wizard fish.ogg-be25a3b4c9f15eb9a79ec4f7088bb7a8.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

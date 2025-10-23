@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Track" load_steps=2 format=3 uid="uid://3ecffl86yx35"]
+
+[ext_resource type="Script" uid="uid://bjy5akni4brtc" path="res://tracks/track_resource.gd" id="1_dp6jw"]
+
+[resource]
+script = ExtResource("1_dp6jw")
+audio_location = &"uid://biw7pm6wqy0b3"
+cover_location = &"uid://bm4folfuiyp64"
+artists = "Tanger"
+title = "wise mystical magical wizard fish"
+bpm = Dictionary[float, float]({
+0.0: 110.0
+})

@@ -1,0 +1,18 @@
+[gd_scene load_steps=5 format=3 uid="uid://cmm2lcl5kjepp"]
+
+[ext_resource type="ArrayMesh" uid="uid://bawg2i7v6mk8d" path="res://rhythm/visual/note.obj" id="1_dniwn"]
+[ext_resource type="Shader" uid="uid://wi2be7ankn2m" path="res://rhythm/visual/fres.gdshader" id="2_v274k"]
+[ext_resource type="Script" uid="uid://dmlytpieejtlh" path="res://rhythm/note/note_entity.gd" id="3_v274k"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v274k"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_v274k")
+shader_parameter/color1 = Color(0, 0, 1, 1)
+shader_parameter/color2 = Color(1, 0, 0, 1)
+shader_parameter/color3 = Color(0, 1, 0, 1)
+
+[node name="Note" type="MeshInstance3D"]
+mesh = ExtResource("1_dniwn")
+surface_material_override/0 = SubResource("ShaderMaterial_v274k")
+script = ExtResource("3_v274k")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dmbtlg135h0ix"
+path="res://.godot/imported/Tanger - Prefer not to say - 09 head empty (interlude).ogg-84a0974165809f764f4f720dddc08fc6.oggvorbisstr"
+
+[deps]
+
+source_file="res://tracks/audio/prefer not to say/Tanger - Prefer not to say - 09 head empty (interlude).ogg"
+dest_files=["res://.godot/imported/Tanger - Prefer not to say - 09 head empty (interlude).ogg-84a0974165809f764f4f720dddc08fc6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Track" load_steps=2 format=3 uid="uid://ct7mjphvdyw2l"]
+
+[ext_resource type="Script" uid="uid://bjy5akni4brtc" path="res://tracks/track_resource.gd" id="1_fvswf"]
+
+[resource]
+script = ExtResource("1_fvswf")
+audio_location = &"uid://c10jqb3dcg2uq"
+cover_location = &"uid://bm4folfuiyp64"
+artists = "Tanger"
+title = "sludgecrank"
+bpm = Dictionary[float, float]({
+0.0: 100.0
+})

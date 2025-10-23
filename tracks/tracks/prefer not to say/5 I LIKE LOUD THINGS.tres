@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Track" load_steps=2 format=3 uid="uid://3qij2vk3ejqh"]
+
+[ext_resource type="Script" uid="uid://bjy5akni4brtc" path="res://tracks/track_resource.gd" id="1_qxprg"]
+
+[resource]
+script = ExtResource("1_qxprg")
+audio_location = &"uid://1repovxecpsa"
+cover_location = &"uid://bm4folfuiyp64"
+artists = "Tanger"
+title = "I LIKE LOUD THINGS"
+bpm = Dictionary[float, float]({
+0.0: 135.0
+})
