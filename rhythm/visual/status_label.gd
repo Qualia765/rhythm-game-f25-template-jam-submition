@@ -28,7 +28,7 @@ func _on_judge_note_judged(note_index: int, frame_state: FrameState) -> void:
 
 
 func _on_referee_process(frame_state: FrameState) -> void:
-	var a: float = min((frame_state.t - appear_t) * 2, 1.)
+	var a: float = min((frame_state.t - appear_t) * 3, 1.)
 	var size: float = -20.25 * a*a*a*a*a + 54 * a*a*a*a -47.25 * a*a*a + 12 * a*a + a + 0.5
 	scale = Vector3(size, size, size)
 

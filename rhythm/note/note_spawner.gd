@@ -35,3 +35,8 @@ func get_array_of_beats() -> Array[float]:
 			if t > length:
 				return beats
 	return beats
+
+
+func _on_referee_process(frame_state: FrameState) -> void:
+	var size: float = fmod(frame_state.beat_offset * 2., 1.) * 0.5 + 1.
+	scale = Vector3(1., size, size)

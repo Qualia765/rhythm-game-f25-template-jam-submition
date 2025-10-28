@@ -6,7 +6,7 @@ extends Node
 @export var mouse_input: MouseInput
 @export var judge: Judge
 
-var speed: float = 2.
+@export var speed: float = 3.
 
 signal play_chart_now(chart: Chart)
 

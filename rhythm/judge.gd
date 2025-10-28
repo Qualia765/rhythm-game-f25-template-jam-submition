@@ -3,8 +3,8 @@ class_name Judge extends Node
 @export var chart: Chart
 var scorecard: Scorecard = null
 
-const TEMPORAL_ERROR_MARGIN: float = 0.15 # 150ms
-const ANGULAR_ERROR_MARGIN: float = PI / 2.
+const TEMPORAL_ERROR_MARGIN: float = 0.1 # 150ms
+const ANGULAR_ERROR_MARGIN: float = PI / 4.
 const MOUSE_SPEED_MINIMUM: float = 250.
 
 signal note_judged(note_index: int, frame_state: FrameState)
@@ -25,27 +25,27 @@ func process_and_fill_frame_state(frame_state: FrameState) -> void:
 	var lower_bound := frame_state.previous_t - TEMPORAL_ERROR_MARGIN + input_offset
 	var upper_bound := frame_state.t + TEMPORAL_ERROR_MARGIN + input_offset
 	var compared_t: float = lerp(frame_state.t, frame_state.previous_t, 0.5)
-	
 	# simple mouse velocity: Smoothness: C; Latency A
-	# smoothed mouse velocity: Smoothness: A; Latency B+ (for back and forths, 30% of the time its 1 frame slower)
-	# Using simple mouse movement because it latency is moore important than smoothness
-	# With more work, it probably could be made suprior in every way, but not worth atm
+	# smoothed mouse velocity: Smoothness: A-; Latency B+
 	var mouse_fast_enough: bool = frame_state.smoothed_mouse_velocity.length() > MOUSE_SPEED_MINIMUM
-	var mouse_angle: float = -frame_state.smoothed_mouse_velocity.angle() # minus cause y is down for mouse
+	var mouse_angle: float = frame_state.smoothed_mouse_velocity.angle()
 	
 	# need to set this before doing the loop because the loop will emit signals with the frame_state in ti
 	frame_state.scorecard = scorecard
 	
-	var i: int = lowest_judgment_index
+	var i: int = lowest_judgment_index - 1
 	while true:
+		i += 1
+		
 		if i >= chart.note_timings.size(): # at end of song and all done
 			break
 		
 		if scorecard.note_status[i] != Scorecard.NoteStateEnum.WAITING:
 			# already judge this one (in a previous frame)
-			if i == lowest_judgment_index:
+			if i < lowest_judgment_index:
 				lowest_judgment_index += 1
 				assert(false, "lowest_judgment_index should already be incremented so this should be unreachable")
+			
 			continue
 		
 		var timing: float =  chart.note_timings[i]
@@ -72,7 +72,6 @@ func process_and_fill_frame_state(frame_state: FrameState) -> void:
 					if i == lowest_judgment_index:
 						lowest_judgment_index += 1
 		
-		i += 1
 
 
 func _on_referee_play_chart_now(chart_: Chart) -> void:
